@@ -1,0 +1,122 @@
+[
+  {
+    "id": 1,
+    "question": "How long is the Computer Science degree?",
+    "reference_answer": "4 years",
+    "source_document": "COMPUTING AWARD HANDBOOK_MOHE (2).pdf",
+    "source_pages": [12],
+    "category": "Degree Information"
+  },
+  {
+    "id": 2,
+    "question": "What is the Artificial Intelligence module code?",
+    "reference_answer": "CS403.3",
+    "source_document": "COMPUTING AWARD HANDBOOK_MOHE (2).pdf",
+    "source_pages": [14],
+    "category": "Module Information"
+  },
+  {
+    "id": 3,
+    "question": "Which year includes the Computer Science internship?",
+    "reference_answer": "Year 3",
+    "source_document": "COMPUTING AWARD HANDBOOK_MOHE (2).pdf",
+    "source_pages": [13],
+    "category": "Programme Structure"
+  },
+  {
+    "id": 4,
+    "question": "How long is the Multimedia degree?",
+    "reference_answer": "3 years",
+    "source_document": "COMPUTING AWARD HANDBOOK_MOHE (2).pdf",
+    "source_pages": [18],
+    "category": "Degree Information"
+  },
+  {
+    "id": 5,
+    "question": "What is the Computer Networks honours project code?",
+    "reference_answer": "CN401.6",
+    "source_document": "COMPUTING AWARD HANDBOOK_MOHE (2).pdf",
+    "source_pages": [17],
+    "category": "Module Information"
+  },
+  {
+    "id": 6,
+    "question": "What are the Computer Networks career prospects?",
+    "reference_answer": "Network Administrator, Network Engineer, Network Analyst, IT/Systems Support Engineer, Network Architect, and VoIP Engineer.",
+    "source_document": "COMPUTING AWARD HANDBOOK_MOHE (2).pdf",
+    "source_pages": [15],
+    "category": "Career Prospects"
+  },
+  {
+    "id": 7,
+    "question": "What is the Software Engineering honours project code?",
+    "reference_answer": "SE401.6",
+    "source_document": "COMPUTING AWARD HANDBOOK_MOHE (2).pdf",
+    "source_pages": [11],
+    "category": "Module Information"
+  },
+  {
+    "id": 8,
+    "question": "How long is the Software Engineering degree?",
+    "reference_answer": "4 years",
+    "source_document": "COMPUTING AWARD HANDBOOK_MOHE (2).pdf",
+    "source_pages": [9],
+    "category": "Degree Information"
+  },
+  {
+    "id": 9,
+    "question": "What is the Computer Science honours project code?",
+    "reference_answer": "CS401.6",
+    "source_document": "COMPUTING AWARD HANDBOOK_MOHE (2).pdf",
+    "source_pages": [14],
+    "category": "Module Information"
+  },
+  {
+    "id": 10,
+    "question": "Which year includes Computational Theory in Computer Science?",
+    "reference_answer": "Year 3",
+    "source_document": "COMPUTING AWARD HANDBOOK_MOHE (2).pdf",
+    "source_pages": [13],
+    "category": "Programme Structure"
+  },
+  {
+    "id": 11,
+    "question": "What is the Management Information Systems award project code?",
+    "reference_answer": "IS405.6",
+    "source_document": "COMPUTING AWARD HANDBOOK_MOHE (2).pdf",
+    "source_pages": [8],
+    "category": "Module Information"
+  },
+  {
+    "id": 12,
+    "question": "What is the Software Engineering internship code?",
+    "reference_answer": "SE305.6",
+    "source_document": "COMPUTING AWARD HANDBOOK_MOHE (2).pdf",
+    "source_pages": [10],
+    "category": "Module Information"
+  },
+  {
+    "id": 13,
+    "question": "How many years is the Management Information Systems degree?",
+    "reference_answer": "4 years",
+    "source_document": "COMPUTING AWARD HANDBOOK_MOHE (2).pdf",
+    "source_pages": [6],
+    "category": "Degree Information"
+  },
+  {
+    "id": 14,
+    "question": "What is the Multimedia internship module code?",
+    "reference_answer": "MM 1030",
+    "source_document": "COMPUTING AWARD HANDBOOK_MOHE (2).pdf",
+    "source_pages": [19],
+    "category": "Module Information"
+  },
+  {
+    "id": 15,
+    "question": "What is the Network Security module code in Computer Networks?",
+    "reference_answer": "CN204.3",
+    "source_document": "COMPUTING AWARD HANDBOOK_MOHE (2).pdf",
+    "source_pages": [16],
+    "category": "Module Information"
+  }
+]

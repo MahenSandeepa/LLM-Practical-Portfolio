@@ -1,0 +1,97 @@
+﻿question_id,question,method,reference_answer,generated_answer,retrieved_pages,retrieval_time_seconds,generation_time_seconds,correctness,review_notes
+1,How long is the Computer Science degree?,Fixed-Size,4 years,The duration of the BSc (Honours) in Computer Science is 4 years.,"[12, 12, 4, 9]",3.2414,27.9942,1,Correct: Matches verified reference answer.
+1,How long is the Computer Science degree?,Section-Based,4 years,"According to Source 1, the duration of the Bachelor of Science (Honours) in Computer Science program is 4 years.","[12, 15, 9, 4]",0.2803,38.787,1,Correct: Matches verified reference answer.
+1,How long is the Computer Science degree?,Parent-Child,4 years,The Computer Science degree is 4 years long.,"[12, 13, 9]",0.374,16.8298,1,Correct: Matches verified reference answer.
+2,What is the Artificial Intelligence module code?,Fixed-Size,CS403.3,The Artificial Intelligence module code is CS403.3.,"[14, 11, 17, 8]",0.2832,21.1706,1,Correct: Matches verified reference answer.
+2,What is the Artificial Intelligence module code?,Section-Based,CS403.3,The Artificial Intelligence module code is CS403.3.,"[14, 11, 3, 16]",0.2562,23.2781,1,Correct: Matches verified reference answer.
+2,What is the Artificial Intelligence module code?,Parent-Child,CS403.3,The Artificial Intelligence module code is CS403.3.,"[14, 10, 16, 16]",0.1673,24.3668,1,Correct: Matches verified reference answer.
+3,Which year includes the Computer Science internship?,Fixed-Size,Year 3,"According to Source 3, Document: COMPUTING AWARD HANDBOOK_MOHE (2).pdf, Page: 16, the internship module is offered at Level 3.","[12, 14, 16, 17]",0.1635,22.3634,0,"Incorrect / unclear: Answers Level 3 and cites page 16 (Computer Networks); does not explicitly identify Computer Science Year 3, page 13."
+3,Which year includes the Computer Science internship?,Section-Based,Year 3,"According to Source 2, Document: COMPUTING AWARD HANDBOOK_MOHE (2).pdf, Page: 13, the Computer Science internship is offered in Year 3, with the module code SE305.6.","[14, 13, 17, 11]",0.184,32.9303,1,Correct: Matches verified reference answer.
+3,Which year includes the Computer Science internship?,Parent-Child,Year 3,"According to Source 2, Document: COMPUTING AWARD HANDBOOK_MOHE (2).pdf, Page: 13, the Computer Science internship is included in the Year 3 programme.
+
+Specifically, the module code is SE305.6, which is listed as ""Internship#"" with a credit value of 6.","[13, 13, 14, 16]",0.1904,37.0585,1,Correct: Matches verified reference answer.
+4,How long is the Multimedia degree?,Fixed-Size,3 years,The duration of the Multimedia degree is 3 years.,"[18, 4, 18, 18]",0.1392,14.8746,1,Correct: Matches verified reference answer.
+4,How long is the Multimedia degree?,Section-Based,3 years,The Multimedia degree is a 3-year degree program.,"[18, 19, 19, 19]",0.195,26.7511,1,Correct: Matches verified reference answer.
+4,How long is the Multimedia degree?,Parent-Child,3 years,The Multimedia degree is a 3-year degree program.,"[18, 4]",0.131,6.9145,1,Correct: Matches verified reference answer.
+5,What is the Computer Networks honours project code?,Fixed-Size,CN401.6,"According to Source 4, Document: COMPUTING AWARD HANDBOOK_MOHE (2).pdf, Page: 16, the Computer Networks honours project code is not explicitly mentioned.","[15, 15, 4, 16]",0.1838,23.7364,0,Incorrect: Does not give CN401.6; says code is not explicitly mentioned.
+5,What is the Computer Networks honours project code?,Section-Based,CN401.6,"I found the information in Source 1, Document: COMPUTING AWARD HANDBOOK_MOHE (2).pdf, Page: 16.
+
+The Computer Networks honours project code is SE305.6, which is listed under the Module Code, Module Name, Credit, Value, Type, and is marked as Core.","[16, 17, 15, 16]",0.1697,35.3731,0,"Incorrect: Gives SE305.6 (internship code), not CN401.6."
+5,What is the Computer Networks honours project code?,Parent-Child,CN401.6,The Computer Networks honours project code is CN401.6.,"[15, 16, 16, 17]",0.1968,32.4865,1,Correct: Matches verified reference answer.
+6,What are the Computer Networks career prospects?,Fixed-Size,"Network Administrator, Network Engineer, Network Analyst, IT/Systems Support Engineer, Network Architect, and VoIP Engineer.","According to Source 1 (Page 15) and Source 2 (Page 15), the career prospects for the BSc (Honours) in Computer Networks program are:
+
+* Network Administrator
+* Network Engineer
+* Network Analyst
+* IT/Systems Support Engineer
+* Network Architect
+* VoIP Engineer
+
+These career prospects are mentioned in both sources, indicating consistency in the program's focus and expected outcomes.","[15, 15, 12, 9]",0.1704,20.0066,1,Correct: Matches verified reference answer.
+6,What are the Computer Networks career prospects?,Section-Based,"Network Administrator, Network Engineer, Network Analyst, IT/Systems Support Engineer, Network Architect, and VoIP Engineer.","According to Source 1, the career prospects for the BSc (Honours) in Computer Networks program are:
+
+Network Administrator, Network Engineer, Network Analyst, IT/Systems Support Engineer, Network Architect, VoIP Engineer.
+
+This information is found on page 15 of the COMPUTING AWARD HANDBOOK_MOHE (2).pdf document, under the ""Programme Overview"" section.","[15, 17, 16, 16]",0.1837,24.6011,1,Correct: Matches verified reference answer.
+6,What are the Computer Networks career prospects?,Parent-Child,"Network Administrator, Network Engineer, Network Analyst, IT/Systems Support Engineer, Network Architect, and VoIP Engineer.","According to the Computing Award Handbook (MOHE), the career prospects for the Bachelor of Science (Honours) in Computer Networks program are:
+
+1. Network Administrator
+2. Network Engineer
+3. Network Analyst
+4. IT/Systems Support Engineer
+5. Network Architect
+6. VoIP Engineer.
+
+This information is found on page 15 of the handbook, under the ""Programme Overview"" section.","[15, 9]",0.1521,21.3751,1,Correct: Matches verified reference answer.
+7,What is the Software Engineering honours project code?,Fixed-Size,SE401.6,"I found the information in Source 3, Document: COMPUTING AWARD HANDBOOK_MOHE (2).pdf, Page: 10.
+
+The Software Engineering honours project code is SE305.6, which is listed under the Core section.","[9, 9, 10, 10]",0.159,29.0011,0,"Incorrect: Gives SE305.6 (internship code), not SE401.6."
+7,What is the Software Engineering honours project code?,Section-Based,SE401.6,I could not find that information in the handbook.,"[10, 9, 11, 10]",0.1877,21.2013,0,Incorrect: Abstains despite verified SE401.6 on page 11.
+7,What is the Software Engineering honours project code?,Parent-Child,SE401.6,The Software Engineering honours project code is SE401.6.,"[9, 10, 11, 10]",0.1935,33.5905,1,Correct: Matches verified reference answer.
+8,How long is the Software Engineering degree?,Fixed-Size,4 years,The duration of the BSc (Honours) in Software Engineering degree is 4 years.,"[9, 9, 6, 12]",0.1951,9.373,1,Correct: Matches verified reference answer.
+8,How long is the Software Engineering degree?,Section-Based,4 years,The Software Engineering degree is 4 years long.,"[9, 10, 10, 10]",0.188,19.0742,1,Correct: Matches verified reference answer.
+8,How long is the Software Engineering degree?,Parent-Child,4 years,"According to Source 2, the duration of the BSc (Honours) in Software Engineering program is 4 years.","[10, 9, 10, 11]",0.1567,37.9066,1,Correct: Matches verified reference answer.
+9,What is the Computer Science honours project code?,Fixed-Size,CS401.6,"According to Source 2 and Source 3, the Computer Science honours project code is CS401.6.","[12, 14, 14, 12]",0.1749,18.5237,1,Correct: Matches verified reference answer.
+9,What is the Computer Science honours project code?,Section-Based,CS401.6,The Computer Science honours project code is CS401.6.,"[12, 14, 13, 14]",0.1828,14.3143,1,Correct: Matches verified reference answer.
+9,What is the Computer Science honours project code?,Parent-Child,CS401.6,The Computer Science honours project code is CS401.6.,"[12, 13, 14, 13]",0.197,22.2632,1,Correct: Matches verified reference answer.
+10,Which year includes Computational Theory in Computer Science?,Fixed-Size,Year 3,"According to Source 2, Document: COMPUTING AWARD HANDBOOK_MOHE (2).pdf, Page: 13, Computational Theory is included in the 3rd year of the program, specifically in the module CS303.3.","[10, 13, 2, 20]",0.3348,27.1735,1,Correct: Matches verified reference answer.
+10,Which year includes Computational Theory in Computer Science?,Section-Based,Year 3,"According to Source 1, Document: COMPUTING AWARD HANDBOOK_MOHE (2).pdf, Page: 13, Computational Theory is included in the Year 3 programme of the Computer Science programme.
+
+Page 13 of the handbook states:
+
+Module 
+Code 
+Module Name 
+Credit 
+Value 
+Type 
+CS303.3 
+Computational Theory 
+3 
+Core","[13, 13, 14, 13]",0.1529,30.3331,1,Correct: Matches verified reference answer.
+10,Which year includes Computational Theory in Computer Science?,Parent-Child,Year 3,"According to Source 2, Document: COMPUTING AWARD HANDBOOK_MOHE (2).pdf, Page: 13, Computational Theory is included in the Year 3 programme of the Computer Science programme.
+
+Module Code 
+Module Name 
+Credit 
+Value 
+Type 
+CS303.3 
+Computational Theory 
+3 
+Core","[13, 13, 14, 12]",0.2205,22.9915,1,Correct: Matches verified reference answer.
+11,What is the Management Information Systems award project code?,Fixed-Size,IS405.6,"According to Source 3, Document: COMPUTING AWARD HANDBOOK_MOHE (2).pdf, Page: 6, the Management Information Systems award project code is IS405.6, which is listed as MIS Special Award Project.","[8, 11, 6, 6]",0.2146,29.4808,1,Correct: Matches verified reference answer.
+11,What is the Management Information Systems award project code?,Section-Based,IS405.6,The Management Information Systems award project code is IS405.6.,"[8, 8, 7, 7]",0.1869,22.196,1,Correct: Matches verified reference answer.
+11,What is the Management Information Systems award project code?,Parent-Child,IS405.6,The Management Information Systems award project code is IS405.6.,"[6, 7, 8, 7]",0.1787,33.5463,1,Correct: Matches verified reference answer.
+12,What is the Software Engineering internship code?,Fixed-Size,SE305.6,The Software Engineering internship code is SE305.6.,"[10, 11, 8, 17]",0.1884,16.139,1,Correct: Matches verified reference answer.
+12,What is the Software Engineering internship code?,Section-Based,SE305.6,The Software Engineering internship module code is SE305.6.,"[10, 11, 10, 11]",0.1535,16.1951,1,Correct: Matches verified reference answer.
+12,What is the Software Engineering internship code?,Parent-Child,SE305.6,The Software Engineering internship code is SE305.6.,"[9, 10, 10, 11]",0.1731,10.5818,1,Correct: Matches verified reference answer.
+13,How many years is the Management Information Systems degree?,Fixed-Size,4 years,"According to Source 2, the duration of the BSc in Management Information Systems (Special) program is 4 years.","[6, 6, 4, 5]",0.1448,15.1051,1,Correct: Matches verified reference answer.
+13,How many years is the Management Information Systems degree?,Section-Based,4 years,The Management Information Systems degree is a 4-year program.,"[6, 7, 7, 8]",0.1882,19.0317,1,Correct: Matches verified reference answer.
+13,How many years is the Management Information Systems degree?,Parent-Child,4 years,The Management Information Systems degree is a 4-year program.,"[7, 7, 8, 6]",0.1543,32.2327,1,Correct: Matches verified reference answer.
+14,What is the Multimedia internship module code?,Fixed-Size,MM 1030,The Multimedia internship module code is MM 1030.,"[19, 18, 11, 8]",0.1332,19.6675,1,Correct: Matches verified reference answer.
+14,What is the Multimedia internship module code?,Section-Based,MM 1030,"According to Source 4, Document: COMPUTING AWARD HANDBOOK_MOHE (2).pdf, Page: 19, the Multimedia internship module code is MM 1030.","[19, 19, 19, 18]",0.1795,31.0087,1,Correct: Matches verified reference answer.
+14,What is the Multimedia internship module code?,Parent-Child,MM 1030,The Multimedia internship module code is MM 1030.,"[18, 19, 19]",0.1681,6.7544,1,Correct: Matches verified reference answer.
+15,What is the Network Security module code in Computer Networks?,Fixed-Size,CN204.3,The Network Security module code in Computer Networks is CN204.3.,"[16, 16, 17, 15]",0.1847,25.5436,1,Correct: Matches verified reference answer.
+15,What is the Network Security module code in Computer Networks?,Section-Based,CN204.3,The Network Security module code in Computer Networks is CN204.3.,"[16, 16, 17, 16]",0.2675,24.4039,1,Correct: Matches verified reference answer.
+15,What is the Network Security module code in Computer Networks?,Parent-Child,CN204.3,The Network Security module code in Computer Networks is CN204.3.,"[15, 16, 16, 17]",0.1912,24.3319,1,Correct: Matches verified reference answer.

@@ -1,0 +1,4 @@
+﻿method,questions,correct_answers,incorrect_or_unclear,answer_accuracy_percent,avg_generation_seconds,avg_retrieval_seconds
+Fixed-Size,15,12,3,80.0,21.3435,0.3941
+Section-Based,15,13,2,86.67,25.2986,0.1971
+Parent-Child,15,15,0,100.0,24.2153,0.1896

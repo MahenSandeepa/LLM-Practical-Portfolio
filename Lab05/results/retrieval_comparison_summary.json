@@ -1,0 +1,26 @@
+[
+  {
+    "method": "Fixed-Size",
+    "questions": 15,
+    "hits": 12,
+    "hit_at_4_percent": 80.0,
+    "mrr_at_4": 0.7333,
+    "avg_retrieval_seconds": 0.3434
+  },
+  {
+    "method": "Section-Based",
+    "questions": 15,
+    "hits": 15,
+    "hit_at_4_percent": 100.0,
+    "mrr_at_4": 0.8556,
+    "avg_retrieval_seconds": 0.2052
+  },
+  {
+    "method": "Parent-Child",
+    "questions": 15,
+    "hits": 15,
+    "hit_at_4_percent": 100.0,
+    "mrr_at_4": 0.6333,
+    "avg_retrieval_seconds": 0.1916
+  }
+]

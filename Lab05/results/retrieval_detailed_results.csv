@@ -1,0 +1,46 @@
+﻿question_id,question,category,method,expected_pages,retrieved_pages,hit_at_4,reciprocal_rank,first_correct_rank,retrieval_time_seconds
+1,How long is the Computer Science degree?,Degree Information,Fixed-Size,[12],"[12, 12, 4, 9]",1,1.0,1,2.422
+1,How long is the Computer Science degree?,Degree Information,Section-Based,[12],"[12, 15, 9, 4]",1,1.0,1,0.2697
+1,How long is the Computer Science degree?,Degree Information,Parent-Child,[12],"[12, 13, 9]",1,1.0,1,0.1939
+2,What is the Artificial Intelligence module code?,Module Information,Fixed-Size,[14],"[14, 11, 17, 8]",1,1.0,1,0.1806
+2,What is the Artificial Intelligence module code?,Module Information,Section-Based,[14],"[14, 11, 3, 16]",1,1.0,1,0.1651
+2,What is the Artificial Intelligence module code?,Module Information,Parent-Child,[14],"[14, 10, 16, 16]",1,1.0,1,0.1929
+3,Which year includes the Computer Science internship?,Programme Structure,Fixed-Size,[13],"[12, 14, 16, 17]",0,0,,0.1482
+3,Which year includes the Computer Science internship?,Programme Structure,Section-Based,[13],"[14, 13, 17, 11]",1,0.5,2,0.1396
+3,Which year includes the Computer Science internship?,Programme Structure,Parent-Child,[13],"[13, 13, 14, 16]",1,1.0,1,0.1756
+4,How long is the Multimedia degree?,Degree Information,Fixed-Size,[18],"[18, 4, 18, 18]",1,1.0,1,0.1901
+4,How long is the Multimedia degree?,Degree Information,Section-Based,[18],"[18, 19, 19, 19]",1,1.0,1,0.259
+4,How long is the Multimedia degree?,Degree Information,Parent-Child,[18],"[18, 4]",1,1.0,1,0.1855
+5,What is the Computer Networks honours project code?,Module Information,Fixed-Size,[17],"[15, 15, 4, 16]",0,0,,0.1846
+5,What is the Computer Networks honours project code?,Module Information,Section-Based,[17],"[16, 17, 15, 16]",1,0.5,2,0.1908
+5,What is the Computer Networks honours project code?,Module Information,Parent-Child,[17],"[15, 16, 16, 17]",1,0.25,4,0.1747
+6,What are the Computer Networks career prospects?,Career Prospects,Fixed-Size,[15],"[15, 15, 12, 9]",1,1.0,1,0.193
+6,What are the Computer Networks career prospects?,Career Prospects,Section-Based,[15],"[15, 17, 16, 16]",1,1.0,1,0.1446
+6,What are the Computer Networks career prospects?,Career Prospects,Parent-Child,[15],"[15, 9]",1,1.0,1,0.235
+7,What is the Software Engineering honours project code?,Module Information,Fixed-Size,[11],"[9, 9, 10, 10]",0,0,,0.2645
+7,What is the Software Engineering honours project code?,Module Information,Section-Based,[11],"[10, 9, 11, 10]",1,0.3333333333333333,3,0.2122
+7,What is the Software Engineering honours project code?,Module Information,Parent-Child,[11],"[9, 10, 11, 10]",1,0.3333333333333333,3,0.2121
+8,How long is the Software Engineering degree?,Degree Information,Fixed-Size,[9],"[9, 9, 6, 12]",1,1.0,1,0.1676
+8,How long is the Software Engineering degree?,Degree Information,Section-Based,[9],"[9, 10, 10, 10]",1,1.0,1,0.17
+8,How long is the Software Engineering degree?,Degree Information,Parent-Child,[9],"[10, 9, 10, 11]",1,0.5,2,0.2002
+9,What is the Computer Science honours project code?,Module Information,Fixed-Size,[14],"[12, 14, 14, 12]",1,0.5,2,0.1666
+9,What is the Computer Science honours project code?,Module Information,Section-Based,[14],"[12, 14, 13, 14]",1,0.5,2,0.2027
+9,What is the Computer Science honours project code?,Module Information,Parent-Child,[14],"[12, 13, 14, 13]",1,0.3333333333333333,3,0.1994
+10,Which year includes Computational Theory in Computer Science?,Programme Structure,Fixed-Size,[13],"[10, 13, 2, 20]",1,0.5,2,0.1522
+10,Which year includes Computational Theory in Computer Science?,Programme Structure,Section-Based,[13],"[13, 13, 14, 13]",1,1.0,1,0.1705
+10,Which year includes Computational Theory in Computer Science?,Programme Structure,Parent-Child,[13],"[13, 13, 14, 12]",1,1.0,1,0.1723
+11,What is the Management Information Systems award project code?,Module Information,Fixed-Size,[8],"[8, 11, 6, 6]",1,1.0,1,0.2329
+11,What is the Management Information Systems award project code?,Module Information,Section-Based,[8],"[8, 8, 7, 7]",1,1.0,1,0.195
+11,What is the Management Information Systems award project code?,Module Information,Parent-Child,[8],"[6, 7, 8, 7]",1,0.3333333333333333,3,0.1856
+12,What is the Software Engineering internship code?,Module Information,Fixed-Size,[10],"[10, 11, 8, 17]",1,1.0,1,0.1827
+12,What is the Software Engineering internship code?,Module Information,Section-Based,[10],"[10, 11, 10, 11]",1,1.0,1,0.1881
+12,What is the Software Engineering internship code?,Module Information,Parent-Child,[10],"[9, 10, 10, 11]",1,0.5,2,0.17
+13,How many years is the Management Information Systems degree?,Degree Information,Fixed-Size,[6],"[6, 6, 4, 5]",1,1.0,1,0.1845
+13,How many years is the Management Information Systems degree?,Degree Information,Section-Based,[6],"[6, 7, 7, 8]",1,1.0,1,0.3071
+13,How many years is the Management Information Systems degree?,Degree Information,Parent-Child,[6],"[7, 7, 8, 6]",1,0.25,4,0.1911
+14,What is the Multimedia internship module code?,Module Information,Fixed-Size,[19],"[19, 18, 11, 8]",1,1.0,1,0.2003
+14,What is the Multimedia internship module code?,Module Information,Section-Based,[19],"[19, 19, 19, 18]",1,1.0,1,0.1744
+14,What is the Multimedia internship module code?,Module Information,Parent-Child,[19],"[18, 19, 19]",1,0.5,2,0.1469
+15,What is the Network Security module code in Computer Networks?,Module Information,Fixed-Size,[16],"[16, 16, 17, 15]",1,1.0,1,0.2817
+15,What is the Network Security module code in Computer Networks?,Module Information,Section-Based,[16],"[16, 16, 17, 16]",1,1.0,1,0.2899
+15,What is the Network Security module code in Computer Networks?,Module Information,Parent-Child,[16],"[15, 16, 16, 17]",1,0.5,2,0.239

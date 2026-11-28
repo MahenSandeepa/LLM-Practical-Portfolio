@@ -13,8 +13,8 @@ This repository contains my individual practical laboratory activities for the L
 | [Lab 01](Lab01/README.md) | Sentiment Analysis Using Traditional Machine Learning | Completed |
 | [Lab 02](Lab02/README.md) | AI in Everyday Challenges | Completed |
 | [Lab 03](Lab03/README.md) | Developing a Tiny Transformer Language Model | Completed |
-| Lab 04 | Fine-Tuning | Not Started |
-| Lab 05 | Retrieval-Augmented Generation (RAG) | Not Started |
+| [Lab 04](Lab04/README.md) | Fine-Tuning an LLM using LoRA | In Progress |
+| [Lab 05](Lab05/README.md) | Retrieval-Augmented Generation (RAG) | Completed |
 | Lab 06 | AI Agents | Not Started |              
 
 ## Final Reflection

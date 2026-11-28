@@ -1,0 +1,4 @@
+﻿method,questions,hits,hit_at_4_percent,mrr_at_4,avg_retrieval_seconds
+Fixed-Size,15,12,80.0,0.7333,0.3434
+Section-Based,15,15,100.0,0.8556,0.2052
+Parent-Child,15,15,100.0,0.6333,0.1916

@@ -1,6 +1,6 @@
-
-# Python virtual environment
+# Python virtual environments
 .venv/
+Lab05/rag_env/
 
 # Python cache files
 __pycache__/
@@ -15,3 +15,8 @@ __pycache__/
 
 # VS Code local settings
 .vscode/
+
+# Generated local RAG vector database
+Lab05/chroma_db/
+
+Lab05/data/pdfs/*.pdf
