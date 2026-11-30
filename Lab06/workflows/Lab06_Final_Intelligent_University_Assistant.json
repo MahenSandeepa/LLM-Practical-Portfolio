@@ -1,0 +1,536 @@
+{
+  "name": "Lab06 - Intelligent University Assistant",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {
+          "responseMode": "responseNodes"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        0,
+        0
+      ],
+      "id": "65b0761c-1987-475c-84b8-40d4daefe092",
+      "name": "When chat message received",
+      "webhookId": "a4f71883-6332-4849-9231-a1e817b464b6"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "={{ 'You are a helpful university assistant with access to Google Calendar. Current date and time in Sri Lanka: ' + $now.setZone('Asia/Colombo').toISO() + '. Use the Google Calendar tool whenever the user asks about calendar events, schedules, or appointments. Interpret today and tomorrow in Asia/Colombo timezone (UTC+05:30). Use ISO 8601 dates with timezone offsets when calling tools. For a single day, search from 00:00 on that day until 00:00 on the following day. Never invent events. Only report information returned by Google Calendar.' }}\n"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        224,
+        0
+      ],
+      "id": "ad200e97-96bf-4210-8b22-72b93604d945",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": "llama3.2:3b",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOllama",
+      "typeVersion": 1,
+      "position": [
+        80,
+        288
+      ],
+      "id": "e66abf68-8b6d-4bba-9e61-45967c2f0639",
+      "name": "Ollama Chat Model",
+      "credentials": {
+        "ollamaApi": {
+          "id": "vsHVTfvhMbMMk10e",
+          "name": "Ollama account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        208,
+        352
+      ],
+      "id": "2b1069b5-f499-4403-8c0a-d576b6a3678f",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Use this tool to create a Google Calendar event only when the user explicitly requests one. The event must have a title, start time, and end time in the Asia/Colombo timezone. Event creation requires human approval before execution. Never create events without approval.",
+        "calendar": {
+          "__rl": true,
+          "value": "mahensandeepa17@gmail.com",
+          "mode": "list",
+          "cachedResultName": "mahensandeepa17@gmail.com"
+        },
+        "start": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Start', ``, 'string') }}",
+        "end": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('End', ``, 'string') }}",
+        "additionalFields": {
+          "summary": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Summary', ``, 'string') }}"
+        }
+      },
+      "type": "n8n-nodes-base.googleCalendarTool",
+      "typeVersion": 1.4,
+      "position": [
+        608,
+        240
+      ],
+      "id": "322e3a58-acf1-4655-bdff-20ea98dc8d37",
+      "name": "Create an event in Google Calendar",
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "0g9V41NQe68a0Rqn",
+          "name": "Google Calendar account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "message": "=The AI Agent wants to perform a Google Calendar action.\n\nTool: {{ $tool.name }}\n\nRequested event details:\n{{ JSON.stringify($tool.parameters, null, 2) }}\n\nPlease review the event title, start time, end time, and calendar before approving.",
+        "blockUserInput": true,
+        "approvalOptions": {
+          "values": {
+            "approvalType": "double"
+          }
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatHitlTool",
+      "typeVersion": 1.3,
+      "position": [
+        560,
+        -96
+      ],
+      "id": "8eda52d0-37bd-4661-9a1d-4383d7350ab7",
+      "name": "Chat",
+      "webhookId": "c7bd93d8-5557-405c-9f74-38ed5a4f7a23"
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Use this tool to retrieve events from the user's Google Calendar. When the user asks about their schedule, appointments, or events, use this tool to search the requested date range. Interpret dates using the Asia/Colombo timezone (UTC+05:30). This tool is read-only and must never create, modify, or delete calendar events. Only report events returned by Google Calendar.",
+        "operation": "getAll",
+        "calendar": {
+          "__rl": true,
+          "value": "mahensandeepa17@gmail.com",
+          "mode": "list",
+          "cachedResultName": "mahensandeepa17@gmail.com"
+        },
+        "timeMin": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('After', ``, 'string') }}",
+        "timeMax": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Before', ``, 'string') }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleCalendarTool",
+      "typeVersion": 1.4,
+      "position": [
+        304,
+        368
+      ],
+      "id": "2ec7a2a3-5b6b-409d-a7d3-dc3d8d33c1c5",
+      "name": "Get many events in Google Calendar",
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "0g9V41NQe68a0Rqn",
+          "name": "Google Calendar account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Retrieve student records from the university student database. Use this tool when the user asks about a student's programme, year of study, or enrollment status. Search for the student using their Student_ID. Do not modify student records.",
+        "documentId": {
+          "__rl": true,
+          "value": "1D00H2guioghayK3uRljD0DPyL-aOL0PF6nD-Oiyp8rs",
+          "mode": "list",
+          "cachedResultName": "Lab06 - Student Records",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1D00H2guioghayK3uRljD0DPyL-aOL0PF6nD-Oiyp8rs/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Students",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1D00H2guioghayK3uRljD0DPyL-aOL0PF6nD-Oiyp8rs/edit#gid=0"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "Student_ID",
+              "lookupValue": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('values0_Value', ``, 'string') }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        528,
+        368
+      ],
+      "id": "0b23a62f-19a2-46d2-9be4-d8b7f547ac08",
+      "name": "Get row(s) in sheet in Google Sheets",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "0ACX9VkJMJIhrYfb",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "message": "=\n{{ 'The AI Agent wants to update a student record in Google Sheets.\\n\\nTool: ' + $tool.name + '\\n\\nRequested changes:\\n' + JSON.stringify($tool.parameters ?? {}, null, 2) + '\\n\\nPlease verify the Student_ID and new Status before approving.' }}\n",
+        "blockUserInput": true,
+        "approvalOptions": {
+          "values": {
+            "approvalType": "double"
+          }
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatHitlTool",
+      "typeVersion": 1.3,
+      "position": [
+        640,
+        48
+      ],
+      "id": "3e892807-5f9b-42ce-b16e-411323e4c0d6",
+      "name": "Chat - Student Update Approval",
+      "webhookId": "5cc07dd9-54c6-46fc-a7fe-fb620db2da9b"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1D00H2guioghayK3uRljD0DPyL-aOL0PF6nD-Oiyp8rs",
+          "mode": "list",
+          "cachedResultName": "Lab06 - Student Records",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1D00H2guioghayK3uRljD0DPyL-aOL0PF6nD-Oiyp8rs/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Students",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1D00H2guioghayK3uRljD0DPyL-aOL0PF6nD-Oiyp8rs/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Student_ID": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Student_ID__using_to_match_', ``, 'string') }}",
+            "Status": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Status', ``, 'string') }}"
+          },
+          "matchingColumns": [
+            "Student_ID"
+          ],
+          "schema": [
+            {
+              "id": "Student_ID",
+              "displayName": "Student_ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Programme",
+              "displayName": "Programme",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Year",
+              "displayName": "Year",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        736,
+        432
+      ],
+      "id": "67ce72f2-e2b1-43bf-beff-dd971cabc053",
+      "name": "Student_Status_Update",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "0ACX9VkJMJIhrYfb",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "driveId": "=myDrive",
+        "folderId": "=",
+        "title": "Lab06 - Student Progress Report - ST001 "
+      },
+      "type": "n8n-nodes-base.googleDocsTool",
+      "typeVersion": 2,
+      "position": [
+        416,
+        448
+      ],
+      "id": "3d00ceb8-b893-4de1-80f3-68190209c82a",
+      "name": "Create a document in Google Docs",
+      "credentials": {
+        "googleDocsOAuth2Api": {
+          "id": "mZx3TFzBajCONnLE",
+          "name": "Google Docs account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentURL": "https://docs.google.com/document/d/1wRASGF5aABYAO7mbRlRCCR5NmYOlLtzeUpSWY2cpRAY/edit?tab=t.0",
+        "actionsUi": {
+          "actionFields": [
+            {
+              "action": "insert",
+              "text": "=\nSTUDENT PROGRESS REPORT\n\nStudent ID: ST001\nName: Mahen Silva\nProgramme: Data Science\nYear: 4\nEnrollment Status: Active\n\nSUMMARY\n\nThe student is currently enrolled in the fourth year of the Data Science programme. Their enrollment status is Active.\n\nNote: This report uses fictional student records for PUSL 3205 Lab 06.\n"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.googleDocs",
+      "typeVersion": 2,
+      "position": [
+        736,
+        544
+      ],
+      "id": "61025544-3032-4a94-bc78-18c49183e4ef",
+      "name": "Update a document",
+      "credentials": {
+        "googleDocsOAuth2Api": {
+          "id": "mZx3TFzBajCONnLE",
+          "name": "Google Docs account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "mahensandeepa17@gmail.com",
+        "subject": "Lab06 – Student Report Notification",
+        "emailType": "text",
+        "message": " Hello,  The student progress report has been successfully generated.  Student ID: ST001 Programme: Data Science Year: 4 Status: Active  Report: Lab06 - Student Progress Report - ST001  This is an automated test notification for PUSL3205 Lab 06.  Thank you.",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        960,
+        544
+      ],
+      "id": "448edcfa-c01a-47ff-af86-27a9ec8201ed",
+      "name": "Send a message",
+      "webhookId": "68890a97-8251-4253-a726-5d48c4c85da5",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "NRv2CaQFH68WX6O3",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ollama Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create an event in Google Calendar": {
+      "ai_tool": [
+        [
+          {
+            "node": "Chat",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        []
+      ]
+    },
+    "Chat": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get many events in Google Calendar": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet in Google Sheets": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Chat - Student Update Approval": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Student_Status_Update": {
+      "ai_tool": [
+        [
+          {
+            "node": "Chat - Student Update Approval",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create a document in Google Docs": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update a document": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "07d5c5c8-8c1e-4be7-99d5-bcc05f1cd4d7",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "3abb4ac3001309c09d3dc7d18be93e51509dba19c1f8413311fb12d991c9f44d"
+  },
+  "nodeGroups": [],
+  "id": "iJDbWBhrhU9ShoqP",
+  "tags": []
+}

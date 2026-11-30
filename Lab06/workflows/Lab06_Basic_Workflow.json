@@ -1,0 +1,83 @@
+{
+  "name": "Lab06 - Basic Workflow",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "3d51a074-cf34-437b-8f53-ed5072384e03",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "8516a690-6a6a-45ac-b920-027772c13b6d",
+              "name": "student_name",
+              "value": "Mahen",
+              "type": "string"
+            },
+            {
+              "id": "a0375627-ba1b-4421-9d31-7a3b498fe283",
+              "name": "course",
+              "value": "Data Science ",
+              "type": "string"
+            },
+            {
+              "id": "43741db9-7b42-4bb0-a9da-182e6759eb49",
+              "name": "lab",
+              "value": "Lab06",
+              "type": "string"
+            },
+            {
+              "id": "f8e194d8-62d0-4d47-80cb-f586a61bf034",
+              "name": "status",
+              "value": "completed",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        224,
+        0
+      ],
+      "id": "59773c84-1b46-4aad-9e69-74154537b019",
+      "name": "Edit Fields"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "fbaa60fa-9b91-4da1-8eb0-302aa9888a10",
+  "meta": {
+    "instanceId": "3abb4ac3001309c09d3dc7d18be93e51509dba19c1f8413311fb12d991c9f44d"
+  },
+  "nodeGroups": [],
+  "id": "bkTsIqr5NOGN9pcD",
+  "tags": []
+}

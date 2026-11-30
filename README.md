@@ -15,7 +15,7 @@ This repository contains my individual practical laboratory activities for the L
 | [Lab 03](Lab03/README.md) | Developing a Tiny Transformer Language Model | Completed |
 | [Lab 04](Lab04/README.md) | Fine-Tuning an LLM using LoRA | In Progress |
 | [Lab 05](Lab05/README.md) | Retrieval-Augmented Generation (RAG) | Completed |
-| Lab 06 | AI Agents | Not Started |              
+| [Lab 06](Lab06/README.md) | AI Agents and Workflow Automation | Completed |              
 
 ## Final Reflection
 

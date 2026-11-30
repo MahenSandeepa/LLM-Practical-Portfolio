@@ -1,10 +1,19 @@
+# ==========================================
+# LLM Practical Portfolio - .gitignore
+# ==========================================
+
 # Python virtual environments
 .venv/
+venv/
+env/
 Lab05/rag_env/
+Lab06/agent_env/
 
-# Python cache files
+# Python cache and compiled files
 __pycache__/
 *.pyc
+*.pyo
+*.pyd
 
 # Jupyter temporary files
 .ipynb_checkpoints/
@@ -12,11 +21,49 @@ __pycache__/
 # Environment variables and secrets
 .env
 .env.*
+!.env.example
 
 # VS Code local settings
 .vscode/
 
-# Generated local RAG vector database
+# ==========================================
+# Lab 05 - RAG System
+# ==========================================
+
+# Generated Chroma vector database
 Lab05/chroma_db/
 
+# Local PDF datasets
 Lab05/data/pdfs/*.pdf
+
+# ==========================================
+# Lab 06 - AI Agents and Automation
+# ==========================================
+
+# Google OAuth credentials and tokens
+Lab06/credentials/
+Lab06/**/credentials.json
+Lab06/**/token.json
+
+# Local SQLite databases
+Lab06/**/*.db
+Lab06/**/*.sqlite
+Lab06/**/*.sqlite3
+
+# Generated caches
+Lab06/**/__pycache__/
+
+# Local application logs
+Lab06/**/*.log
+
+# ==========================================
+# Operating System Files
+# ==========================================
+
+# Windows
+Thumbs.db
+Desktop.ini
+
+# macOS
+.DS_Store
+

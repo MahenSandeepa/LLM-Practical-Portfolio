@@ -1,0 +1,236 @@
+{
+  "name": "Lab06 - Ollama AI Agent",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {
+          "responseMode": "responseNodes"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        0,
+        0
+      ],
+      "id": "0d6be2ac-f52e-4725-a068-6ac3a462ed64",
+      "name": "When chat message received",
+      "webhookId": "1cfbb7a5-4dab-4044-a6da-e97e7a7d85c4"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "={{ 'You are a helpful university assistant with access to Google Calendar. Current date and time in Sri Lanka: ' + $now.setZone('Asia/Colombo').toISO() + '. Use the Google Calendar tool whenever the user asks about calendar events, schedules, or appointments. Interpret today and tomorrow in Asia/Colombo timezone (UTC+05:30). Use ISO 8601 dates with timezone offsets when calling tools. For a single day, search from 00:00 on that day until 00:00 on the following day. Never invent events. Only report information returned by Google Calendar.' }}\n"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        224,
+        0
+      ],
+      "id": "c52f253b-ed6c-4509-8450-e30ff45c9848",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": "llama3.2:3b",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOllama",
+      "typeVersion": 1,
+      "position": [
+        240,
+        208
+      ],
+      "id": "654335a3-5292-4ecf-bc3e-1a345a1bc5e4",
+      "name": "Ollama Chat Model",
+      "credentials": {
+        "ollamaApi": {
+          "id": "vsHVTfvhMbMMk10e",
+          "name": "Ollama account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        336,
+        304
+      ],
+      "id": "f9282fb9-e736-469a-8f75-e98110b66ccd",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Use this tool to create a Google Calendar event only when the user explicitly requests one. The event must have a title, start time, and end time in the Asia/Colombo timezone. Event creation requires human approval before execution. Never create events without approval.",
+        "calendar": {
+          "__rl": true,
+          "value": "mahensandeepa17@gmail.com",
+          "mode": "list",
+          "cachedResultName": "mahensandeepa17@gmail.com"
+        },
+        "start": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Start', ``, 'string') }}",
+        "end": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('End', ``, 'string') }}",
+        "additionalFields": {
+          "summary": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Summary', ``, 'string') }}"
+        }
+      },
+      "type": "n8n-nodes-base.googleCalendarTool",
+      "typeVersion": 1.4,
+      "position": [
+        480,
+        304
+      ],
+      "id": "188ce929-8b32-42ce-a006-8fea9a493fb3",
+      "name": "Create an event in Google Calendar",
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "0g9V41NQe68a0Rqn",
+          "name": "Google Calendar account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "message": "=The AI Agent wants to perform a Google Calendar action.\n\nTool: {{ $tool.name }}\n\nRequested event details:\n{{ JSON.stringify($tool.parameters, null, 2) }}\n\nPlease review the event title, start time, end time, and calendar before approving.",
+        "blockUserInput": true,
+        "approvalOptions": {
+          "values": {
+            "approvalType": "double"
+          }
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatHitlTool",
+      "typeVersion": 1.3,
+      "position": [
+        496,
+        32
+      ],
+      "id": "6b349695-98da-4718-93d5-8f21955d4f28",
+      "name": "Chat",
+      "webhookId": "05d51c3f-42bc-4d60-a5ae-5db4733809e0"
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Use this tool to retrieve events from the user's Google Calendar. When the user asks about their schedule, appointments, or events, use this tool to search the requested date range. Interpret dates using the Asia/Colombo timezone (UTC+05:30). This tool is read-only and must never create, modify, or delete calendar events. Only report events returned by Google Calendar.",
+        "operation": "getAll",
+        "calendar": {
+          "__rl": true,
+          "value": "mahensandeepa17@gmail.com",
+          "mode": "list",
+          "cachedResultName": "mahensandeepa17@gmail.com"
+        },
+        "timeMin": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('After', ``, 'string') }}",
+        "timeMax": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Before', ``, 'string') }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleCalendarTool",
+      "typeVersion": 1.4,
+      "position": [
+        384,
+        208
+      ],
+      "id": "6b756a8d-2612-4d80-8503-e2ad1f069542",
+      "name": "Get many events in Google Calendar",
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "0g9V41NQe68a0Rqn",
+          "name": "Google Calendar account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ollama Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create an event in Google Calendar": {
+      "ai_tool": [
+        [
+          {
+            "node": "Chat",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        []
+      ]
+    },
+    "Chat": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get many events in Google Calendar": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "4d2a078a-1ffa-47e3-99b7-627ea0e3d798",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "3abb4ac3001309c09d3dc7d18be93e51509dba19c1f8413311fb12d991c9f44d"
+  },
+  "nodeGroups": [],
+  "id": "vbscqHvcPGL6br0X",
+  "tags": []
+}
