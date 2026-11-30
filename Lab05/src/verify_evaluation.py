@@ -1,4 +1,3 @@
-
 import json
 from pathlib import Path
 import pymupdf
@@ -39,4 +38,5 @@ for item in questions:
 
 print("\nVerification text extraction completed.")
 print("Review the extracted pages against the reference answers.")
+
 

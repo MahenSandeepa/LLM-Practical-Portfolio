@@ -1,4 +1,3 @@
-
 import hashlib
 
 import pymupdf
@@ -233,3 +232,5 @@ if question := st.chat_input("Ask a university question..."):
         "role": "assistant",
         "content": answer
     })
+
+

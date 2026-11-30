@@ -162,7 +162,6 @@ def evaluate_retrieval(documents, expected_pages, source_document):
         "retrieved_pages": retrieved_pages
     }
 
-
 # Run evaluation
 
 def run_evaluation():
@@ -357,4 +356,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
 
