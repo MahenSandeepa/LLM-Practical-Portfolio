@@ -54,6 +54,8 @@ University students managing allowances, part-time income, daily expenses, and p
 
 ### Supporting Documentation
 
+[Group Members](group-activity/group-members.md)
+
 [Product Concept](group-activity/product-concept.md)
 
 [LLM-Assisted Development Process](group-activity/llm-development-process.md)
@@ -78,9 +80,13 @@ University students managing allowances, part-time income, daily expenses, and p
 
 [Response 1 – Part 6](./screenshots/Response01_(06).png)
 
+**Prompt 2 – Visual Prototype Generation**
+
 [Prompt 2](./screenshots/Prompt02.png)
 
 [Generated Response](./screenshots/Response02.png)
+
+[Final Visual Prototype](prototype/Product_Mockup.png)
 
 ## 5. Observations
 
