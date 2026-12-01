@@ -20,10 +20,6 @@ This repository contains my individual practical laboratory activities for the L
 
 ## Final Reflection
 
-Throughout these six laboratory activities, I gained practical experience in traditional machine learning, large language models, prompt engineering, transformer architectures, parameter-efficient fine-tuning, retrieval-augmented generation, and AI agent development.
+The final reflection summarises the practical knowledge, technical skills, challenges, learning outcomes, and understanding of responsible AI gained throughout the six laboratory activities.
 
-The practical sessions helped me understand how different AI techniques can be implemented to solve specific problems. I developed experience in preparing datasets, training and evaluating models, integrating pretrained language models, and building AI-powered applications and automated workflows.
-
-I also improved my technical skills in Python, Google Colab, Hugging Face Transformers, Git, GitHub, and other AI development tools.
-
-Overall, this portfolio demonstrates my progression from traditional machine learning methods to more advanced generative AI systems, including fine-tuned language models, RAG applications, and AI agents.
+[View Final Reflection](Final-Reflection.md)
